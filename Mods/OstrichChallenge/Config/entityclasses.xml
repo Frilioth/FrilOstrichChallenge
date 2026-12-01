@@ -1132,9 +1132,26 @@
          thing that currently punishes turtling. 500 keeps him able to scar and crack what
          is next to him while stopping him opening new routes between floors.
 
-         The vanilla figure was 5000, so this is a tenth.
+         The vanilla figure was 5000, so this is a twentieth.
+
+         v1.273.0, 30 Nov 2026. DOWN AGAIN, 500 to 250.
+
+         Fril: "we need to reduce the block damage of the demo a little more", then "we'll go
+         to 250". 500 had been settled since 22 Oct, when he confirmed it in game with "the
+         explosive damage works great", so this is a second pass on a value that was already
+         working rather than a correction of a mistake.
+
+         FLAGGED TO HIM AT THE TIME, and it still stands: his PUNCH also does 500 block
+         damage, on meleeHandZombieDemolition, and that is untouched vanilla. The blast lands
+         once, when he goes off. The punch lands every few seconds for the whole run, so over
+         a run the hands do far more structural damage to the hotel than the death does. If
+         the hotel still ends up more chewed up than he wants, the punch is the dial, not
+         this one. See items.xml, where the mod currently changes only that hand's Range.
+
+         EntityDamage 800, RadiusEntities 6 and RadiusBlocks 5 are all still untouched, so
+         what he does to the player and to other zombies has not changed in any way.
          ================================================================================ -->
-    <set xpath="/entity_classes/entity_class[@name='zombieDemolition']/property[@class='Explosion']/property[@name='BlockDamage']/@value">500</set>
+    <set xpath="/entity_classes/entity_class[@name='zombieDemolition']/property[@class='Explosion']/property[@name='BlockDamage']/@value">250</set>
 
     <!-- ============================================================================
          v1.252.0: HE WALKS LIKE SOMETHING ELSE. Frantic_Dan's third idea, 16 Nov, and Fril's
