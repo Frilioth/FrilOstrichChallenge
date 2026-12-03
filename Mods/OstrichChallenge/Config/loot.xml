@@ -441,9 +441,38 @@
             <item name="resourceSpring" count="1,2" loot_prob_template="low" force_prob="true"/>
         </lootgroup>
 
-        <!-- The nurse. The one bag worth going out of your way for. -->
+        <!-- The nurse AND THE LAB WORKER. The one bag worth going out of your way for.
+             Both occGuestNurse and occGuestLab point here at 6 against occBagBooks at 4, and
+             they are the ONLY two guests that do, so anything added here reaches exactly those
+             two and nothing else in the hotel.
+
+             v1.277.0: A GUARANTEED HERBAL ANTIBIOTIC. Fril: "Get nurses and lab workers to have
+             a guaranteed herbal antibiotic in every bag they drop. Dont change how often they
+             drop a bag, just add a herbal antibiotic when they do."
+
+             WHY, the short version: on The Last Guest infection is hard to hold down, and the
+             only renewable thing on that tier is what guests drop, because guests keep arriving.
+
+             IT IS HERBAL, NOT drugAntibiotics. The line below it is the ordinary kind and stays
+             at its 20% roll, so this adds a second, weaker, certain source rather than making
+             the strong one common.
+
+             GUARANTEED IS WRITTEN OUT RATHER THAN LEFT BLANK. casinoCoin above carries no
+             template and always drops, so an empty attribute would have worked, but the
+             vanilla "guaranteed" template is prob 1 and saying so is clearer than relying on
+             an absence. force_prob keeps the loot stage from touching it, exactly as every
+             other line in this group does.
+
+             WHAT THIS DOES NOT COVER, FLAGGED RATHER THAN LEFT TO BE FOUND: both guests split
+             their drop 60/40 with occBagBooks, so roughly four bags in ten from a nurse or a lab
+             worker are a books bag and carry nothing medical. occBagBooks is shared by every
+             guest type in the building, so putting one in there would hand an antibiotic to every
+             guest that drops a bag. Covering that properly needs its own bag class per guest,
+             which is a bigger job and was not asked for. The DROP RATE itself is untouched:
+             LootDropProb stays at .25 on both. -->
         <lootgroup name="groupOccBagMedkit" count="all">
             <item name="casinoCoin" count="40,120"/>
+            <item name="drugHerbalAntibiotics" count="1" loot_prob_template="guaranteed" force_prob="true"/>
             <item name="medicalFirstAidBandage" count="1,2" loot_prob_template="medHigh" force_prob="true"/>
             <item name="medicalBandage" count="2,4" loot_prob_template="med" force_prob="true"/>
             <item name="drugPainkillers" count="1,2" loot_prob_template="medLow" force_prob="true"/>

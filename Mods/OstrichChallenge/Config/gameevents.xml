@@ -158,12 +158,34 @@
 
              WHY THE KIT ALONE IS ENOUGH TO USE. The wrench is already slot 8 of the toolbelt, added
              in v0.95.0, and the kit's own description says to fit it with a repair tool. So the
-             player spawns holding both halves and the tooltip explains the rest. -->
+             player spawns holding both halves and the tooltip explains the rest.
+
+             v1.280.0: A HERBAL ANTIBIOTIC JOINS THIS ACTION, AT BACKPACK SLOT 1.
+             Fril, 3 Dec: "Add a herbal antibiotic to the loadout."
+
+             IT GOES IN THE BACKPACK AND NOTHING WAS DISPLACED. The toolbelt has been exactly full
+             since v1.37.1, slots 0 to 9 with ten items, and that entry says in as many words that
+             anything added to it from there displaces something. So this is a second entry on the
+             backpack action that already existed for the repair kit rather than an eleventh
+             toolbelt slot or a swap nobody asked for.
+
+             slot_numbers IS GIVEN, for the reason in the v1.251.0 note above. Omitting it on a
+             Backpack action silently nulls the item list and hands over nothing at all, with no
+             error and nothing in the log.
+
+             item_counts IS A REAL COUNT HERE, checked against vanilla items.xml rather than
+             assumed, because for a quality item this field is the QUALITY. drugHerbalAntibiotics
+             carries no Quality property and does not extend one, so the 1 means one item.
+             Stacknumber is 10, so one sits well inside a stack.
+
+             WHAT ONE DOSE ACTUALLY DOES, so nobody expects it to be a cure: the herbal kind adds
+             10 percent to the infection cure, the ordinary kind adds 25. One of these is a head
+             start on an infection, not a fix for one. -->
         <action class="SetItemSlots">
             <property name="items_location" value="Backpack" />
-            <property name="items" value="occVendingRepairKit" />
-            <property name="item_counts" value="1" />
-            <property name="slot_numbers" value="0" />
+            <property name="items" value="occVendingRepairKit,drugHerbalAntibiotics" />
+            <property name="item_counts" value="1,1" />
+            <property name="slot_numbers" value="0,1" />
         </action>
 
         <!-- v1.13.4: THE UNIFORM. Equipped, not carried. item_counts is the QUALITY for these,
