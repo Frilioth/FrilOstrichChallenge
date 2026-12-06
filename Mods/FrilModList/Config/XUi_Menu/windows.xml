@@ -7,7 +7,7 @@
             <boxbg />
 
             <label name="lblFrilUpdate" depth="4" pos="6,-6" width="488" height="70"
-                   font_size="24" color="[FFFFFF]" pivot="topleft" justify="center"
+                   font_size="24" color="[white]" pivot="topleft" justify="center"
                    overflow="shrinkcontent" text="{frilupdatetext}" />
 
             <simplebutton name="btnFrilUpdateExit" pos="4,-80" width="492" height="34"

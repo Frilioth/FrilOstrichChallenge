@@ -177,4 +177,56 @@
     </append>
     <remove xpath="//entitygroup[@name='ZombieScoutsRadiated']/e[@n='zombieScreamerRadiated']"/>
 
+    <!-- =====================================================================
+         NO OTHER DEMOLISHER, ANYWHERE (v1.283.0)
+
+         Fril, 6 Dec 2026: "Remove demolishers from spawning anywhere. Im very sure we would
+         have had this conversation ages ago. The demo in the hotel can be the only one on the
+         map....EVER."
+
+         HE IS RIGHT THAT WE HAD IT, AND IT WAS NEVER FINISHED. The premise was stated twice in
+         this mod's devlog and relied on both times, and nothing ever enforced it:
+
+           v1.65.0   the SleeperSightToWakeMax override on zombieDemolition was justified with
+                     "the only one in the building is ours, so an override there changes him and
+                     nothing else". True of the BUILDING, since no sleeper group carries one.
+                     Never extended to the map.
+           v1.276.0  the feral sense note reads "zombieDemolition's entity class is unchanged,
+                     so any other demolisher keeps AIFeralSense 1.5", which names the thing and
+                     does not flag it.
+
+         So two class wide overrides already ride on an assumption the game did not hold to.
+
+         WHAT WAS ACTUALLY IN VANILLA, resolved against the game's own dumped entitygroups.xml
+         before shipping, the same way the five animal xpaths were:
+
+           1892   entitygroups in vanilla 3.4
+            118   carry zombieDemolition
+            115   of those are feralHordeStageGS, the blood moon lists, from gamestage 147 up
+              2   are ZombiesDowntown and ZombiesWastelandDowntown, which is biome spawning in
+                  the city and owes nothing to gamestage or to blood moons
+              1   is the dedicated zombieDemolition self group
+
+         One entry name only. There is no Feral, Radiated, Charged or Infernal demolisher in the
+         game, so one line covers every route.
+
+         THE LINE REMOVES 122 ENTRIES ACROSS 117 GROUPS. More entries than groups because some
+         lists name him twice.
+
+         NO COMPANION PATCH NEEDED, and that is worth stating because the animal removals above
+         DO need one. Every group he appears in holds many other entries, so none is left empty
+         and none is left holding only "none". Checked rather than assumed: zero groups emptied.
+         EntityGroups.IsEnemyGroup cannot be reached in the state that throws.
+
+         THE STALKER IS NOT AFFECTED BY ANY OF THIS. The mod places him with
+         EntityClass.FromString(DemoTracker.DemoClassName) and spawns him directly, never from a
+         group, so there is no route by which a group edit can stop him appearing.
+
+         THE SELF GROUP IS LEFT ALONE ON PURPOSE, exactly as the animals and the screamers are:
+         zombieDemolition still exists and still holds him, so a quest, an SVS script or a
+         console spawn still works. He is gone from the game as it plays, not deleted from it.
+    ===================================================================== -->
+
+    <remove xpath="//entitygroup[not(@name='zombieDemolition')]/e[@n='zombieDemolition']"/>
+
 </configs>

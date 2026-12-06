@@ -775,12 +775,129 @@
         <item group="occEssentialMags" count="1" prob="0.5" force_prob="true"/>
     </append>
 
-    <!-- v1.89.3 removed <item group="groupTreasureMaps"/> from groupHardenedChestT5_05,
-         because Fril got a treasure map out of the chest and a buried crate is no use to someone
-         who cannot leave the hotel. v1.90.0 makes that op redundant: the chest no longer draws
-         from groupHardenedChestT5_05, or from any other vanilla sub-group, so the op is gone
-         rather than left sitting there looking load-bearing. Treasure maps still appear in the
-         nine other places vanilla puts them (footlockers, zombie bags, the T3 and T4 chests),
-         which is unchanged and was never asked about. -->
+    <!-- =====================================================================
+         NO TREASURE MAPS IN ANY LOOT (v1.284.0)
+
+         Fril, 6 Dec 2026: "There are still treasure maps in loot. We need to remove those."
+         First raised 18 Nov as "remind me to remove treasure maps from all loot", recorded in
+         the devlog as an open item at his request rather than acted on.
+
+         WHY IT BELONGS IN THIS MOD. The challenge is a building. A treasure map sends the player
+         out of it to dig a hole in a field, which they cannot do until the run is over, so it is
+         a dead slot in a container the finale is balanced around. Every preset already sets
+         Buried Quests Enabled to No, so the quest side was handled and the ITEM was the leftover.
+
+         EVERY ROUTE WAS ESTABLISHED FIRST, which the devlog entry asked for in as many words,
+         because one loot group edit looks complete and misses the rest:
+
+           items        The seven maps are qt_taylor, qt_nickole, qt_stephan, qt_jennifer,
+                        qt_claude, qt_sarah and qt_raphael. Each extends treasureQuestMaster and
+                        carries an Action0 with QuestGiven set, so using one starts the quest.
+           loot         groupTreasureMaps is referenced by exactly TEN lootgroups in vanilla 3.4:
+                        groupFootlocker02, groupMilitaryFootlocker01, groupZpackReg04,
+                        groupZpackStrong04, groupZpackPlague04, groupZpackBoss04,
+                        groupBanditReg04, groupReinforcedChestT3_05, groupHardenedChestT4_07 and
+                        groupHardenedChestT5_05. No lootgroup names a qt_ item directly.
+           traders      ZERO hits for any qt_ item or for groupTreasureMaps, in vanilla's
+                        traders.xml and in this mod's.
+           quests       ZERO hits in vanilla's quests.xml. No quest hands one out as a reward.
+
+         So LOOT IS THE ONLY ROUTE and one global remove closes all of it. That is why this is one
+         line rather than ten: ten named xpaths would have to be revisited every time TFP adds a
+         container, and RemoveByXPath iterates every match anyway.
+
+         NOTHING IS LEFT EMPTY. Counted rather than assumed. The smallest of the ten,
+         groupReinforcedChestT3_05, groupHardenedChestT4_07 and groupHardenedChestT5_05, hold
+         three entries each and keep two. The largest, groupZpackBoss04, keeps eleven of twelve.
+         No group is reduced to nothing.
+
+         THE GROUP ITSELF IS LEFT DEFINED, the same way the animal and screamer self groups are
+         left intact in entitygroups.xml. groupTreasureMaps still exists and still holds the seven
+         maps, so anything that asks for it by name still resolves. It is simply no longer reachable
+         from a container.
+
+         SUPERSEDES THE v1.89.3 NOTE THAT USED TO SIT HERE. That comment recorded one removal from
+         groupHardenedChestT5_05, said the op had become redundant at v1.90.0 when the armoury
+         chest stopped drawing from vanilla sub-groups, and ended "Treasure maps still appear in
+         the nine other places vanilla puts them, which is unchanged and was never asked about".
+         It has been asked about now, so the comment is replaced rather than left contradicting
+         the line below it.
+    ===================================================================== -->
+
+    <remove xpath="//lootgroup/item[@group='groupTreasureMaps']"/>
+
+    <!-- =====================================================================
+         THE MINIBARS: WATER AND TINS, NOT BEER (v1.285.0, widened v1.286.0)
+
+         Fril: "Coolers in hotel rooms seem to always have beer in them", then "Reduce beer in
+         cntMiniBeverageCooler and increase river water", then "Add mineral water, boiled water,
+         river water and tinned food to the coolers".
+
+         VANILLA'S GROUP HAD ONLY TWO LIVE ENTRIES, because its drinks line is commented out in the
+         game's own file:
+
+             <lootgroup name="groupBeerCooler01">
+               <item name="drinkJarBeer" loot_prob_template="high"/>
+               <item group="groupFoodCommon" loot_prob_template="low"/>
+               <!- - <item group="groupDrinksCommon" loot_prob_template="low"/> - ->
+             </lootgroup>
+
+         high is 0.75 and low is 0.20, so beer was 0.75 of 0.95, which is 79 per cent of every roll,
+         and the parent rolls once or twice. Beer was in about 87 per cent of minibars and the only
+         other outcome was a tin of something. No water of any kind could come out of one.
+
+         A FIRST READING OF THIS FILE SAID 65 PER CENT AND THREE OPTIONS and it was wrong: the
+         script that expanded the group matched the item element INSIDE the comment. The v1.235.0
+         screamer work records the same mistake, where a first pass counted commented-out lines and
+         said 124 groups instead of seven. STRIP COMMENTS BEFORE COUNTING A TFP CONFIG.
+
+         THE TABLE NOW, per roll:
+
+             drinkJarRiverWater          high   35%     murky, a jar to boil
+             drinkJarBoiledWater         med    23%     drinkable
+             groupFoodCommon             med    23%     the tins
+             drinkJarPureMineralWater    low     9%     the good stuff, kept rare
+             drinkJarBeer                low     9%     still there, no longer expected
+
+         Across a cooler, which rolls once or twice: beer about 14 per cent, down from 87, and water
+         of some kind about 78 per cent, up from nothing.
+
+         BEER'S TEMPLATE DID NOT CHANGE IN v1.286.0 AND ITS SHARE STILL HALVED. It sat at low for
+         both builds; adding three entries to a weighted pool diluted it from 17 per cent to 9.
+         Recorded because it looks like a second reduction and is not one. If beer wants pulling
+         back up, raise its template rather than removing an entry.
+
+         WHAT "TINNED FOOD" RESOLVES TO, stated because it is not exact. groupFoodCommon holds
+         eight items and FIVE are tins: foodCanChicken, foodCanMiso, foodCanSoup, foodCanPears and
+         foodCanCatfood. The other three are foodCornMeal, foodShamSandwich and foodCharredMeat.
+         The group was kept rather than a hand-named tins-only list, because a named list goes stale
+         the next time TFP adds a tin. Swapping it for tins only is a one line change if Fril wants
+         it exact.
+
+         THE COMMENTED VANILLA LINE IS STILL LEFT COMMENTED. Uncommenting groupDrinksCommon would
+         now be a second route to three of these four, at a quarter each, and would also bring empty
+         jars. Every water Fril asked for is named directly instead, where its weighting is visible.
+
+         CONTAINMENT, CHECKED BEFORE A LINE WAS WRITTEN:
+
+             groupBeerCooler01   referenced only by groupBeerCooler
+             groupBeerCooler     referenced only by the beerCooler container
+             beerCooler          the LootList of cntMiniBeverageCooler and blocks extending it
+
+         So this reaches the room minibars and nothing else in the game. The hotel's other two
+         cooler families are untouched: cntCoolerClosed and cntCoolerRandomLootHelper still use
+         vanilla's cooler list, and the three water cooler blocks still use waterCooler.
+
+         THESE ARE STARTING NUMBERS, not derived ones. One template word moves any line: high 0.75,
+         med 0.5, low 0.20, veryLow 0.05.
+    ===================================================================== -->
+
+    <set xpath="//lootgroup[@name='groupBeerCooler01']/item[@name='drinkJarBeer']/@loot_prob_template">low</set>
+    <set xpath="//lootgroup[@name='groupBeerCooler01']/item[@group='groupFoodCommon']/@loot_prob_template">med</set>
+    <append xpath="//lootgroup[@name='groupBeerCooler01']">
+        <item name="drinkJarRiverWater" loot_prob_template="high"/>
+        <item name="drinkJarBoiledWater" loot_prob_template="med"/>
+        <item name="drinkJarPureMineralWater" loot_prob_template="low"/>
+    </append>
 
 </configs>
